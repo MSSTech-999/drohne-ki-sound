@@ -1,0 +1,105 @@
+# Drohnen-KI: Personenerkennung mit Rollen
+
+Die Software holt das Livebild der Drohne von der Capture-Karte, erkennt alle Personen und markiert sie mit einem Rahmen:
+
+| Rolle | Farbe | Bedeutung |
+|---|---|---|
+| ADMIN | grün | bekannte Person aus `personen/admin/` (z. B. ihr selbst) |
+| WANTED | rot | gesuchte Person aus `personen/wanted/` |
+| CITIZEN | blau | alle anderen |
+
+Zuerst wird das **Gesicht** verglichen. Ist es zu klein oder nicht sichtbar, wird die **Kleidung** verglichen.
+
+Wird eine WANTED-Person erkannt, fragt das Programm nach: **B** bestätigt, **V** verwirft. Erst eine bestätigte Person bekommt den dicken roten Rahmen. So entscheidet immer ein Mensch, nicht die KI.
+
+## Installation (einmalig, Windows)
+1. Python 3.11 oder 3.12 von python.org installieren (Häkchen "Add Python to PATH").
+2. Im Ordner `drohnen-ki` ein Terminal öffnen und eingeben:
+   ```
+   pip install -r requirements.txt
+   ```
+3. Beim ersten Start lädt das Programm das Modell `yolo11n.pt` (ca. 5 MB) automatisch herunter. Dafür braucht es einmal Internet, danach läuft alles offline.
+
+## Demo für die Präsentation (im Zimmer)
+Empfehlung: **Propeller ab**, Akku dran (damit VTX und Kamera laufen), Drohne in der Hand oder auf einem Stativ/Regal auf ca. 1,5 bis 2 m Höhe.
+1. Programm starten, Livebild prüfen.
+2. Drohne langsam durch den Raum schwenken ("Raum analysieren"): alle Personen bekommen einen Rahmen, oben links steht die Anzahl.
+3. Die gesuchte Person wird rot "WANTED ? (B/V)" mit "(Gesicht)".
+4. Mit B bestätigen: dicker roter Rahmen, Eintrag im Protokoll.
+5. Zusätzlich ein Video von einem Flug draussen zeigen: `python main.py --quelle flug.mp4`
+
+## Starten
+- Capture-Karte anschliessen, Walksnail-Empfänger per HDMI dran.
+- `start.bat` doppelklicken oder im Terminal:
+  ```
+  python main.py --quelle 1
+  ```
+- `--quelle 0` ist meist die eingebaute Laptop-Kamera, `1` die Capture-Karte. Kommt ein schwarzes oder falsches Bild: 0, 1, 2 ausprobieren.
+- Zum Testen ohne Drohne geht auch eine Videodatei: `python main.py --quelle flug.mp4`
+- Demo-Video aufnehmen: `python main.py --quelle 1 --aufnahme demo.mp4`
+
+**Tasten:** B bestätigen, V verwerfen, S Screenshot (Ordner `screenshots/`), Q oder ESC beenden.
+
+## Referenzbilder
+- Fotos in `personen/admin/` und `personen/wanted/` legen (.jpg oder .png).
+- **Am besten Ganzkörperfoto mit gut sichtbarem Gesicht von vorne**, in der Kleidung, die beim Test getragen wird. Dann kann die KI beides: Gesicht und Kleidung.
+- 1 bis 3 Bilder pro Person (vorne, leicht seitlich). Der Dateiname erscheint im Protokoll.
+- Beim Start zeigt das Programm pro Bild an, ob ein Gesicht gefunden wurde ("Gesicht + Kleidung") oder nicht ("nur Kleidung").
+- Nur Testpersonen, die einverstanden sind (am besten schriftlich, siehe unten).
+
+## So funktioniert es (für die VA)
+1. **Personen finden:** YOLO11 (ein neuronales Netz, vortrainiert auf dem COCO-Datensatz) sucht im Bild nach der Klasse "person".
+2. **Personen verfolgen:** ByteTrack gibt jeder Person eine feste Nummer (#1, #2 ...), auch wenn sie sich bewegt. So muss man eine Person nur einmal bestätigen.
+3. **Zuerst das Gesicht:** YuNet (in OpenCV eingebaut) findet Gesichter. Ist ein Gesicht mindestens 30 Pixel breit, macht SFace daraus einen Merkmalsvektor (128 Zahlen) und vergleicht ihn mit den Referenzbildern (Kosinus-Ähnlichkeit, Schwelle 0.363). Ein Gesicht, das zu niemandem passt, macht die Person zum CITIZEN.
+4. **Sonst die Kleidung:** Ist kein Gesicht sichtbar (zu weit weg, Rücken, aus der Luft), wird die Person in Ober- und Unterkörper geteilt und die **Farbverteilung im HSV-Farbraum** verglichen. Ab 55 % Ähnlichkeit gilt sie als Treffer.
+5. **Gegen Flackern:** Über die letzten 15 Bilder wird abgestimmt. Ein Gesichts-Entscheid zählt dreifach. Im Rahmen steht, wie entschieden wurde: "(Gesicht)" oder "(Kleidung)".
+6. **Mensch entscheidet:** WANTED muss bestätigt werden.
+7. **Protokoll:** Jede Erkennung und Bestätigung landet mit Uhrzeit in `protokoll/treffer_....csv`. Es werden keine Bilder gespeichert.
+
+### Wann Gesicht, wann Kleidung? (wichtig für die VA)
+- Die Walksnail-Kamera hat ein sehr weites Sichtfeld (160 Grad). Ein Gesicht hat darum im Bild ungefähr: 2 m Abstand ca. 65 px, 3 m ca. 43 px, 5 m ca. 26 px, 10 m ca. 13 px.
+- **Im Zimmer (2 bis 3 m) funktioniert die Gesichtserkennung.** Draussen aus der Luft (ab ca. 5 m) ist das Gesicht zu klein, dann übernimmt automatisch die Kleidung.
+- Genau diesen Übergang könnt ihr in der VA zeigen und messen.
+
+### Datenschutz
+Gesichtsmerkmale sind biometrische Daten und im Schweizer Datenschutzgesetz besonders geschützt (Art. 5 DSG). Für das Projekt heisst das:
+- Nur Testpersonen, die ausdrücklich einverstanden sind. Unbeteiligte nicht filmen.
+- Das Programm speichert die Merkmale nur im Arbeitsspeicher, nicht auf der Festplatte. Referenzfotos nach dem Projekt löschen.
+
+### Grenzen (ehrlich in die VA schreiben)
+- Gesicht: nur von vorne oder leicht seitlich, gutes Licht, nicht zu weit weg.
+- Kleidung: zwei Personen mit ähnlicher Kleidung werden verwechselt. Darum die Bestätigung.
+- Sehr kleine Personen (unter 40 Pixel hoch) werden nicht verglichen und bleiben CITIZEN.
+- Das OSD des Flight Controllers ist im HDMI-Bild sichtbar. Wenn es stört: in ArduPilot einen leeren OSD-Bildschirm anlegen.
+
+## Einstellungen
+Alles in `einstellungen.py`:
+- `SCHWELLE` (0.55): höher = strenger, weniger falsche Treffer.
+- `MIN_HOEHE_PX` (40): ab welcher Grösse die Kleidung verglichen wird.
+- `GESICHT_SCHWELLE` (0.363): höher = strenger beim Gesicht.
+- `MIN_GESICHT_PX` (30): ab welcher Gesichtsbreite das Gesicht verglichen wird.
+- `BILDGROESSE` (640): 960 findet kleinere Personen, ist aber langsamer.
+- `FARBEN`: Achtung, OpenCV schreibt Farben als (Blau, Grün, Rot).
+
+**Tipp für die VA:** Testperson in 1, 2, 3, 5, 10, 20 m hinstellen und notieren, ab wann sie erkannt wird und ob "(Gesicht)" oder "(Kleidung)" entscheidet. Das ist eine starke, messbare Auswertung.
+
+## Schneller auf dem ThinkPad (optional, OpenVINO)
+Intel-Laptops werden mit OpenVINO deutlich schneller (etwa 2 bis 4 mal):
+```
+pip install openvino
+yolo export model=yolo11n.pt format=openvino
+python main.py --quelle 1 --modell yolo11n_openvino_model
+```
+
+## Dateien
+| Datei | Inhalt |
+|---|---|
+| `main.py` | Hauptprogramm: Bild holen, erkennen, zeichnen, Tasten |
+| `rollen.py` | Referenzbilder laden, Kleider-Signatur, Zuordnung |
+| `gesicht.py` | Gesichter finden (YuNet) und vergleichen (SFace) |
+| `modelle/` | die beiden Gesichtsmodelle von OpenCV (Apache-2.0-Lizenz) |
+| `einstellungen.py` | alle Werte und Farben |
+| `start.bat` | Doppelklick-Start unter Windows |
+
+## Nächste Schritte nach der VA
+Gebiet automatisch abfliegen, Treffer auf der Karte, Folgen mit Mindestabstand: siehe Rechercheplan. Die Steuerung läuft dann über MAVLink (ArduPilot) via ELRS-Backpack des RadioMaster Boxer.

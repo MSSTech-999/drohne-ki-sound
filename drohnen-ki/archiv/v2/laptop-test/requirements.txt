@@ -1,0 +1,6 @@
+ultralytics>=8.3
+opencv-python
+numpy
+lap
+# optional, für mehr FPS auf Intel-Laptops:
+# openvino

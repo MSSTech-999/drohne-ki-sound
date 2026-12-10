@@ -1,0 +1,49 @@
+zeit;person_id;rolle;aehnlichkeit;referenz;methode;ereignis
+16:42:49;1;admin;0.71;07 Qemal - 024;Gesicht;erkannt
+16:42:49;2;wanted;0.40;matteo;Gesicht;erkannt
+16:43:02;2;citizen;0.45;matteo;Gesicht;erkannt
+16:43:04;1;citizen;0.55;07 Qemal - 024;Gesicht;erkannt
+16:43:07;1;admin;0.77;07 Qemal - 024;Gesicht;erkannt
+16:43:08;2;wanted;0.48;matteo;Gesicht;erkannt
+16:43:20;2;citizen;0.40;matteo;Gesicht;erkannt
+16:43:21;2;wanted;0.44;matteo;Gesicht;erkannt
+16:43:24;1;citizen;0.79;07 Qemal - 024;Gesicht;erkannt
+16:43:24;1;admin;0.53;07 Qemal - 024;Gesicht;erkannt
+16:43:26;2;citizen;0.37;matteo;Gesicht;erkannt
+16:43:27;2;wanted;0.42;matteo;Gesicht;erkannt
+16:43:29;2;citizen;0.42;matteo;Gesicht;erkannt
+16:43:31;8;admin;0.62;07 Qemal - 024;Gesicht;erkannt
+16:43:35;10;admin;0.44;07 Qemal - 024;Gesicht;erkannt
+16:43:38;1;citizen;0.54;07 Qemal - 024;Gesicht;erkannt
+16:43:39;1;admin;0.46;07 Qemal - 024;Gesicht;erkannt
+16:43:43;1;citizen;0.40;07 Qemal - 024;Gesicht;erkannt
+16:43:46;1;admin;0.40;07 Qemal - 024;Gesicht;erkannt
+16:43:46;2;wanted;0.40;matteo;Gesicht;erkannt
+16:43:47;2;citizen;0.40;matteo;Gesicht;erkannt
+16:43:48;1;citizen;0.39;07 Qemal - 024;Gesicht;erkannt
+16:43:50;1;admin;0.38;07 Qemal - 024;Gesicht;erkannt
+16:43:58;1;citizen;0.63;07 Qemal - 024;Gesicht;erkannt
+16:43:59;1;admin;0.52;07 Qemal - 024;Gesicht;erkannt
+16:44:01;1;citizen;0.47;07 Qemal - 024;Gesicht;erkannt
+16:44:06;1;admin;0.64;07 Qemal - 024;Gesicht;erkannt
+16:44:14;21;wanted;0.58;matteo;Gesicht;erkannt
+16:44:18;21;citizen;0.39;matteo;Gesicht;erkannt
+16:44:18;1;citizen;0.46;07 Qemal - 024;Gesicht;erkannt
+16:44:19;1;admin;0.46;07 Qemal - 024;Gesicht;erkannt
+16:44:20;1;citizen;0.44;07 Qemal - 024;Gesicht;erkannt
+16:44:26;1;admin;0.61;07 Qemal - 024;Gesicht;erkannt
+16:44:28;1;citizen;0.47;07 Qemal - 024;Gesicht;erkannt
+16:44:29;1;admin;0.50;07 Qemal - 024;Gesicht;erkannt
+16:44:33;21;wanted;0.62;matteo;Gesicht;erkannt
+16:44:37;1;citizen;0.38;07 Qemal - 024;Gesicht;erkannt
+16:44:42;1;admin;0.37;07 Qemal - 024;Gesicht;erkannt
+16:44:44;1;citizen;0.45;07 Qemal - 024;Gesicht;erkannt
+16:44:58;1;admin;0.66;07 Qemal - 024;Gesicht;erkannt
+16:45:04;1;citizen;0.47;07 Qemal - 024;Gesicht;erkannt
+16:45:04;1;admin;0.38;07 Qemal - 024;Gesicht;erkannt
+16:45:06;1;citizen;0.39;07 Qemal - 024;Gesicht;erkannt
+16:45:07;1;admin;0.76;07 Qemal - 024;Gesicht;erkannt
+16:45:58;1;citizen;0.62;07 Qemal - 024;Gesicht;erkannt
+16:45:59;1;admin;0.72;07 Qemal - 024;Gesicht;erkannt
+16:46:31;1;citizen;0.51;07 Qemal - 024;Gesicht;erkannt
+16:46:32;1;admin;0.56;07 Qemal - 024;Gesicht;erkannt

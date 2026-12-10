@@ -1,0 +1,36 @@
+DROHNEN-KI STARTEN (ohne .bat-Dateien)
+======================================
+
+Windows "Intelligente App-Steuerung" (Smart App Control) blockiert .bat-Dateien,
+die aus dem Internet oder einer ZIP kommen. Python selbst ist erlaubt.
+Darum einfach direkt über das Terminal starten:
+
+1. Diesen Ordner im Explorer öffnen.
+2. Oben in die Adressleiste klicken, "cmd" eintippen, Enter.
+   Es öffnet sich ein schwarzes Fenster genau in diesem Ordner.
+3. Einmalig installieren:
+      python -m pip install -r requirements.txt
+4. Starten:
+      python main.py
+
+Kamera testen (welche Nummer ist die Capture-Karte?):
+      python kamera_test.py
+
+EINSTELLUNGEN ÄNDERN
+====================
+Alles steht in einstellungen.py (mit Editor oder VS Code öffnen, speichern, neu starten):
+  QUELLE         "0" = Laptop-Kamera, "1" = meist die Capture-Karte.
+  SCHNITTSTELLE  bei schwarzem Bild "msmf" eintragen.
+  KAMERA_FPS     60 (falls die Capture-Karte das kann).
+  BILDGROESSE    640 draussen, 480 im Zimmer (schneller).
+  NUR_GESICHT    True = nur Gesicht. False = ohne Gesicht wird die Kleidung verglichen.
+  OPENVINO       True = schneller auf Intel. Falls Fehler beim Start: False.
+
+Einmalig kann man auch etwas beim Start überschreiben, z. B.:
+      python main.py --quelle 2
+
+TASTEN: A als Admin einlernen, W als Wanted einlernen, B bestätigen, V verwerfen,
+        S Screenshot, Q beenden.
+
+Intelligente App-Steuerung NICHT ausschalten: Sie lässt sich danach nur mit
+einer Neuinstallation von Windows wieder einschalten.

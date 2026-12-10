@@ -1,0 +1,17 @@
+zeit;person_id;rolle;aehnlichkeit;referenz;methode;ereignis
+16:53:06;1;admin;0.42;07 Qemal - 024;Gesicht;erkannt
+16:53:10;2;wanted;0.37;matteo;Gesicht;erkannt
+16:53:10;2;citizen;0.37;matteo;Gesicht;erkannt
+16:53:11;2;wanted;0.38;matteo;Gesicht;erkannt
+16:53:16;2;citizen;0.42;matteo;Gesicht;erkannt
+16:53:16;1;citizen;0.40;07 Qemal - 024;Gesicht;erkannt
+16:53:17;1;admin;0.58;07 Qemal - 024;Gesicht;erkannt
+16:53:19;2;wanted;0.61;matteo;Gesicht;erkannt
+16:53:22;2;citizen;0.50;matteo;Gesicht;erkannt
+16:53:22;2;wanted;0.39;matteo;Gesicht;erkannt
+16:53:26;1;citizen;0.44;07 Qemal - 024;Gesicht;erkannt
+16:53:27;1;admin;0.67;07 Qemal - 024;Gesicht;erkannt
+16:53:35;1;citizen;0.60;07 Qemal - 024;Gesicht;erkannt
+16:53:35;1;admin;0.70;07 Qemal - 024;Gesicht;erkannt
+16:53:35;1;citizen;0.58;07 Qemal - 024;Gesicht;erkannt
+16:53:36;1;admin;0.69;07 Qemal - 024;Gesicht;erkannt

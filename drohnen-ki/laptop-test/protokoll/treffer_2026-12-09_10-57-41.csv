@@ -1,0 +1,3 @@
+zeit;person_id;rolle;aehnlichkeit;referenz;methode;ereignis
+10:57:43;1;wanted;0.65;matteo;Gesicht;erkannt
+10:57:55;1;wanted;0.73;matteo;Gesicht;bestaetigt

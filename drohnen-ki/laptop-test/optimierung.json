@@ -1,0 +1,21 @@
+{
+  "geraet_yolo11n_480_openvino_model_480_CPU-GPU-NPU": {
+    "geraet": "xpu",
+    "ms": {
+      "cpu": 43.8,
+      "xpu": 8.9
+    }
+  },
+  "kamera_0_1280x720_0": {
+    "schnittstelle": "msmf",
+    "mjpg": false,
+    "fps": 28.8
+  },
+  "geraet_yolo11n_480_openvino_model_480_CPU-GPU": {
+    "geraet": "xpu",
+    "ms": {
+      "cpu": 23.7,
+      "xpu": 9.3
+    }
+  }
+}

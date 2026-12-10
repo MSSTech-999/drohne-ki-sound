@@ -1,0 +1,3 @@
+Hier Fotos der gesuchten Person ablegen, .jpg oder .png.
+Ganzkörperfoto mit der Kleidung, die sie beim Test trägt. Nur Testpersonen, die einverstanden sind.
+Dateiname = Name, der im Protokoll erscheint.

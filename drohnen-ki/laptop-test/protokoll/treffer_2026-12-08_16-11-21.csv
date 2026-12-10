@@ -1,0 +1,4 @@
+zeit;person_id;rolle;aehnlichkeit;referenz;methode;ereignis
+16:11:24;1;admin;0.73;07 Qemal - 024;Gesicht;erkannt
+16:11:27;2;wanted;0.67;matteo;Gesicht;erkannt
+16:11:43;2;wanted;0.44;matteo;Gesicht;verworfen

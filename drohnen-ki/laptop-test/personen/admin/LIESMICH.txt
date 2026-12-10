@@ -1,0 +1,3 @@
+Hier Fotos der Admins ablegen (z. B. ihr beide), .jpg oder .png.
+Ganzkörperfoto, gleiche Kleidung wie beim Test. Pro Person 1 bis 3 Bilder (z. B. vorne, seitlich).
+Dateiname = Name, der im Protokoll erscheint (z. B. qemal.jpg).

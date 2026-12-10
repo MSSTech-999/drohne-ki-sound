@@ -1,0 +1,14 @@
+zeit;person_id;rolle;aehnlichkeit;referenz;methode;ereignis
+15:40:54;1;admin;0.49;07 Qemal - 024;Gesicht;erkannt
+15:41:06;3;wanted;0.51;matteo;Gesicht;erkannt
+15:41:11;3;citizen;0.48;matteo;Gesicht;erkannt
+15:41:13;3;wanted;0.38;matteo;Gesicht;erkannt
+15:41:13;3;citizen;0.38;matteo;Gesicht;erkannt
+15:41:15;3;wanted;0.40;matteo;Gesicht;erkannt
+15:41:15;3;citizen;0.40;matteo;Gesicht;erkannt
+15:41:15;3;wanted;0.48;matteo;Gesicht;erkannt
+15:41:16;3;citizen;0.48;matteo;Gesicht;erkannt
+15:41:16;3;wanted;0.43;matteo;Gesicht;erkannt
+15:41:16;3;citizen;0.43;matteo;Gesicht;erkannt
+15:41:17;3;wanted;0.45;matteo;Gesicht;erkannt
+15:42:21;3;wanted;0.49;matteo;Gesicht;verworfen
